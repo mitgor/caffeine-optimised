@@ -4,6 +4,33 @@
 
 Caffeine is a tiny program that keeps your Mac awake, useful for ensuring that long running tasks aren't interrupted by your computer going to sleep.
 
+> **This is an optimised fork of [IntelliScape/caffeine](https://github.com/IntelliScape/caffeine)**, the original project by Tomas Franzén and Michael Jones. It is not affiliated with or supported by IntelliScape. All credit for Caffeine goes to its original authors.
+
+### What's different in 1.1.5
+
+The features are the same, but it uses much less CPU and memory in the background:
+
+| | 1.1.4 source | 1.1.5 |
+|---|---|---|
+| CPU, idle | 0.63% | 0.01% |
+| CPU, active | 0.62% | 0.02% |
+| Wakeups per second, idle | 35 | 0.3 |
+| Memory, idle | 24.5 MB | 13.4 MB |
+
+Measured over 20 seconds with Release builds on an Apple silicon Mac running macOS 27.2. Memory rises to about 30 MB once a window has been opened, until Caffeine is relaunched.
+
+- The animated GIF in the permission window no longer plays while the window is closed.
+- Windows are loaded the first time they are opened, rather than at launch.
+- The 10 second timer only runs while Caffeine is active.
+
+### Building
+
+```
+xcodebuild -project Caffeine.xcodeproj -target Caffeine -configuration Release MACOSX_DEPLOYMENT_TARGET=12.0 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+```
+
+The app is written to `build/Release/Caffeine.app`. The project targets macOS 11.5, which recent versions of Xcode no longer accept, hence the override. This signs the app for use on your own Mac only.
+
 ### Installation
 
 Just drag Caffeine into your Applications folder, then double-click the icon to launch it.
@@ -42,4 +69,4 @@ Due to the long period of inactivity for Caffeine, a lot of different and great 
 
 ### Support
 
-We're here to help! Common issues, troubleshooting tips and more can be found at https://www.intelliscapesolutions.com/apps/caffeine/support
+For problems specific to this fork, please open a pull request here. For Caffeine in general, common issues, troubleshooting tips and more can be found at https://www.intelliscapesolutions.com/apps/caffeine/support
