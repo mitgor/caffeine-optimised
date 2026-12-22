@@ -33,7 +33,9 @@ The app is written to `build/Release/Caffeine.app`. The project targets macOS 11
 
 ### Installation
 
-Just drag Caffeine into your Applications folder, then double-click the icon to launch it.
+**[Download the latest version](https://github.com/mitgor/caffeine-optimised/releases/latest)** (macOS 12 or later, signed and notarised).
+
+Unzip it, drag Caffeine into your Applications folder, then double-click the icon to launch it.
 
 ### Usage
 
